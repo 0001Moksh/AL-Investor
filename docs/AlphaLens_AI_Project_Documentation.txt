@@ -1,0 +1,412 @@
+
+# AL Investor
+Financial Intelligence & Investment Signal Detection Platform
+
+## Overview
+AL Investor is a multi-agent financial intelligence platform designed to help analysts, investors, research teams, hedge funds, venture capital firms, and private equity firms analyze companies quickly.
+
+Instead of manually reading annual reports, earnings call transcripts, news articles, financial statements, and economic indicators, users can enter a company name and receive an AI-generated investment analysis report.
+
+---
+
+## Problem Statement
+
+Financial analysts spend hours collecting and analyzing:
+
+- Annual Reports (10-K)
+- Quarterly Reports (10-Q)
+- Earnings Call Transcripts
+- Financial Statements
+- Market News
+- Economic Indicators
+- Competitor Information
+
+The process is slow, repetitive, and difficult to scale.
+
+AL Investor automates this workflow.
+
+---
+
+## Primary Goal
+
+Convert raw financial information into:
+
+- Investment Signals
+- Risk Analysis
+- Sentiment Analysis
+- Growth Opportunities
+- Valuation Insights
+- Analyst Reports
+
+within minutes.
+
+---
+
+## User Journey
+
+### User Input
+
+Example:
+
+Analyze NVIDIA
+
+or
+
+Should I invest in NVIDIA?
+
+---
+
+## System Workflow
+
+### Stage 1: API Gateway
+
+The request enters:
+
+Frontend
+→ Fastify API Gateway
+→ Workflow Orchestrator
+
+The orchestrator creates a research task.
+
+Example:
+
+{
+  company: NVIDIA,
+  task: full_analysis
+}
+
+---
+
+### Stage 2: Data Collection Layer
+
+The platform collects information from multiple sources simultaneously.
+
+#### Financial Data Sources
+
+Finnhub API
+
+Collects:
+
+- Stock Prices
+- Company Metrics
+- Insider Transactions
+- Market Data
+
+Financial Modeling Prep
+
+Collects:
+
+- Revenue
+- Net Income
+- EPS
+- EBITDA
+- Cash Flow
+- Debt
+- Financial Ratios
+
+#### News Intelligence Sources
+
+NewsAPI
+
+Collects:
+
+- Financial News
+- Industry News
+- Company Mentions
+
+#### Earnings Call Sources
+
+Transcript Providers
+
+Collects:
+
+- CEO Statements
+- CFO Statements
+- Earnings Call Q&A
+- Future Guidance
+
+#### Regulatory Filing Sources
+
+SEC EDGAR
+
+Collects:
+
+- 10-K Reports
+- 10-Q Reports
+- 8-K Filings
+
+#### Macroeconomic Sources
+
+FRED API
+
+Collects:
+
+- Interest Rates
+- Inflation
+- GDP
+- Unemployment Data
+
+---
+
+## Stage 3: Data Normalization Layer
+
+Every API returns data in different formats.
+
+The normalization layer converts everything into a unified structure.
+
+Example:
+
+{
+  company: NVIDIA,
+  financials: {},
+  news: {},
+  filings: {},
+  transcripts: {},
+  macro: {}
+}
+
+This becomes the central knowledge object used by all agents.
+
+---
+
+## Stage 4: Multi-Agent Intelligence Layer
+
+### Financial Agent
+
+Purpose:
+
+Evaluate company financial health.
+
+Analyzes:
+
+- Revenue Growth
+- Profitability
+- Margins
+- Debt Levels
+- Cash Position
+
+Output:
+
+Financial Score
+
+---
+
+### Sentiment Agent
+
+Purpose:
+
+Understand market perception.
+
+Analyzes:
+
+- News Articles
+- Earnings Calls
+- Press Releases
+
+Output:
+
+Positive / Neutral / Negative sentiment score
+
+---
+
+### Risk Agent
+
+Purpose:
+
+Identify risks.
+
+Analyzes:
+
+- Regulatory Risks
+- Supply Chain Risks
+- Competition Risks
+- Market Risks
+
+Output:
+
+Risk Score
+
+---
+
+### Growth Agent
+
+Purpose:
+
+Find growth opportunities.
+
+Analyzes:
+
+- Product Expansion
+- New Markets
+- AI Adoption Trends
+- Strategic Partnerships
+
+Output:
+
+Growth Score
+
+---
+
+### Valuation Agent
+
+Purpose:
+
+Determine whether the company appears undervalued or overvalued.
+
+Analyzes:
+
+- PE Ratio
+- PS Ratio
+- EV/EBITDA
+- Competitor Comparison
+
+Output:
+
+Valuation Assessment
+
+---
+
+## Stage 5: Investment Signal Engine
+
+This is the core intelligence layer.
+
+It combines:
+
+- Financial Score
+- Sentiment Score
+- Growth Score
+- Risk Score
+- Valuation Score
+
+Example:
+
+Financial Score = 91
+Sentiment Score = 87
+Growth Score = 94
+Risk Score = 35
+
+Result:
+
+Overall Investment Score = 89
+
+Recommendation:
+
+BUY
+
+or
+
+HOLD
+
+or
+
+SELL
+
+---
+
+## Stage 6: Explainable AI Layer
+
+Every recommendation must include reasoning.
+
+Example:
+
+Why BUY?
+
+- Strong Revenue Growth
+- Positive Management Guidance
+- Growing AI Demand
+- Healthy Profit Margins
+
+Every insight should reference its source.
+
+Example:
+
+Source:
+Q1 Earnings Transcript
+
+Source:
+10-K Page 41
+
+---
+
+## Stage 7: Report Generation Layer
+
+The report agent generates:
+
+- Executive Summary
+- Financial Analysis
+- Risk Analysis
+- Growth Opportunities
+- Competitive Analysis
+- Investment Recommendation
+
+Export Formats:
+
+- PDF
+- DOCX
+- Markdown
+
+---
+
+## Stage 8: Dashboard
+
+Users see:
+
+- Company Health Score
+- Risk Score
+- Growth Score
+- Sentiment Score
+- Valuation Score
+- Final Recommendation
+
+---
+
+## Technical Architecture
+
+Frontend
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- ShadCN UI
+
+Backend
+
+- Fastify
+- TypeScript
+
+AI Layer
+
+- LiteLLM
+- Gemini 2.5 Flash
+- Qwen Models
+- Structured Outputs
+
+Storage
+
+- PostgreSQL
+- pgvector
+- Redis
+
+Workflow
+
+- Inngest
+
+Observability
+
+- Langfuse
+
+---
+
+## Why This Project Is Valuable
+
+This project demonstrates:
+
+- Multi-Agent Systems
+- Financial Intelligence Workflows
+- API Orchestration
+- AI Report Generation
+- Investment Signal Detection
+- LLM Routing with LiteLLM
+- Production-Oriented Architecture
+
+It resembles the type of systems used by financial research and capital market intelligence companies.

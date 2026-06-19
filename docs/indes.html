@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AL Investor — Financial Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-50: #f9f9f9;
+    --gray-100: #f0f0f0;
+    --gray-200: #e0e0e0;
+    --gray-400: #999;
+    --gray-600: #555;
+    --gray-800: #222;
+    --accent: #1a1a2e;
+    --accent-mid: #16213e;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --red-light: #fef0f0;
+    --red: #c0392b;
+    --blue: #1a3a6e;
+    --blue-light: #e8eef8;
+    --orange: #c07820;
+    --orange-light: #fef3e0;
+    --border: 1px solid #e0e0e0;
+    --radius: 8px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --font-serif: 'DM Serif Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-badge {
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 40px;
+    letter-spacing: 0.05em;
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 24px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    border: var(--border);
+    padding: 6px 14px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: var(--black);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gray-600);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--gray-600);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 28px 0;
+    border-top: var(--border);
+    border-bottom: var(--border);
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+  .hero-stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.02em;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+  .section-divider {
+    border: none;
+    border-top: var(--border);
+    margin: 0 24px;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gray-600);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  /* ── PROBLEM ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .problem-card {
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    background: var(--gray-50);
+  }
+  .problem-card-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .problem-card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+  .problem-card-text { font-size: 0.8rem; color: var(--gray-600); line-height: 1.5; }
+
+  .vs-block {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .vs-card {
+    flex: 1;
+    min-width: 220px;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .vs-card.before {
+    background: #fdf6f6;
+    border: 1px solid #f0d0d0;
+  }
+  .vs-card.after {
+    background: var(--green-light);
+    border: 1px solid #b0ddc0;
+  }
+  .vs-card-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 40px;
+    margin-bottom: 16px;
+  }
+  .before .vs-card-badge { background: #f5c0c0; color: var(--red); }
+  .after .vs-card-badge { background: #a0d8b8; color: var(--green); }
+  .vs-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .before .vs-card-title { color: var(--red); }
+  .after .vs-card-title { color: var(--green); }
+  .vs-card-sub { font-size: 0.85rem; color: var(--gray-600); }
+  .vs-card ul { margin-top: 16px; padding-left: 0; list-style: none; }
+  .vs-card li {
+    font-size: 0.85rem;
+    color: var(--gray-800);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── FLOWCHART ── */
+  .flowchart-wrap {
+    overflow-x: auto;
+    padding: 8px 0 24px;
+  }
+  .flowchart {
+    min-width: 680px;
+    background: var(--gray-50);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+  }
+
+  /* SVG Flowchart */
+  .flow-svg { width: 100%; display: block; }
+
+  /* ── PIPELINE STEPS ── */
+  .steps-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .steps-timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: var(--gray-200);
+    z-index: 0;
+  }
+  .step-item {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-number {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .step-content { flex: 1; }
+  .step-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+  .step-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: 0.9rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; }
+  .step-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    border: var(--border);
+  }
+  .step-code {
+    background: var(--black);
+    color: #e8e8e8;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  .step-code .key { color: #a8c4e0; }
+  .step-code .val { color: #a0d8a0; }
+  .step-code .num { color: #f0c060; }
+  .step-code .str { color: #f0a080; }
+
+  /* ── API CARDS ── */
+  .api-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .api-card {
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    background: var(--white);
+  }
+  .api-card-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .api-card-items { list-style: none; }
+  .api-card-items li {
+    font-size: 0.75rem;
+    color: var(--gray-600);
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .api-card-items li::before {
+    content: '→';
+    color: var(--gray-400);
+    font-size: 0.7rem;
+  }
+
+  /* ── AGENTS ── */
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .agent-card {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .agent-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .agent-card.financial::before { background: var(--blue); }
+  .agent-card.sentiment::before { background: var(--green); }
+  .agent-card.risk::before { background: var(--red); }
+  .agent-card.growth::before { background: var(--orange); }
+  .agent-card.valuation::before { background: #6a3fa0; }
+
+  .agent-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .agent-name {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+  .agent-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+  .agent-desc { font-size: 0.82rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; }
+
+  /* Score ring */
+  .score-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    margin-top: 8px;
+  }
+  .ring-svg { width: 56px; height: 56px; flex-shrink: 0; }
+  .ring-track { fill: none; stroke: var(--gray-200); stroke-width: 5; }
+  .ring-fill {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset 1.2s ease;
+  }
+  .ring-label { font-size: 0.7rem; font-weight: 700; fill: var(--black); dominant-baseline: middle; text-anchor: middle; }
+  .score-ring-text .val { font-size: 1.3rem; font-weight: 700; color: var(--black); }
+  .score-ring-text .desc { font-size: 0.75rem; color: var(--gray-600); }
+
+  .agent-checks { list-style: none; margin-top: 12px; }
+  .agent-checks li {
+    font-size: 0.8rem;
+    color: var(--gray-700);
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .agent-checks li::before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--green);
+    font-size: 0.75rem;
+  }
+
+  /* ── SIGNAL ENGINE ── */
+  .signal-engine {
+    background: var(--black);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    margin-top: 32px;
+  }
+  .signal-engine h3 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .signal-engine p { font-size: 0.9rem; color: #888; margin-bottom: 28px; }
+  .signal-bars { display: flex; flex-direction: column; gap: 14px; }
+  .signal-bar-item { display: flex; align-items: center; gap: 16px; }
+  .signal-bar-label { font-size: 0.8rem; color: #ccc; width: 130px; flex-shrink: 0; }
+  .signal-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #222;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .signal-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    width: 0%;
+    transition: width 1.4s ease;
+  }
+  .signal-bar-score { font-size: 0.8rem; font-weight: 700; color: var(--white); width: 32px; text-align: right; }
+  .signal-result {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid #222;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .signal-score-big { font-family: var(--font-serif); font-size: 4rem; color: var(--gold); line-height: 1; }
+  .signal-score-sub { font-size: 0.8rem; color: #888; margin-top: 4px; }
+  .signal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 40px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── REPORT ── */
+  .report-preview {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 32px;
+  }
+  .report-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .report-title-wrap { }
+  .report-title { font-family: var(--font-serif); font-size: 1.1rem; }
+  .report-sub { font-size: 0.75rem; color: #888; margin-top: 2px; }
+  .report-actions { display: flex; gap: 8px; }
+  .report-btn {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.04em;
+  }
+  .report-btn.outline { background: transparent; color: #aaa; border: 1px solid #444; }
+  .report-btn.primary { background: var(--gold); color: var(--black); }
+
+  .report-toc {
+    display: flex;
+    background: var(--gray-50);
+    border-bottom: var(--border);
+    overflow-x: auto;
+  }
+  .report-tab {
+    padding: 12px 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    white-space: nowrap;
+    border-right: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .report-tab.active { background: var(--white); color: var(--black); font-weight: 600; }
+  .report-body { padding: 28px; }
+
+  .report-section-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: var(--border);
+  }
+  .report-finding {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .report-finding.positive { background: var(--green-light); }
+  .report-finding.neutral { background: var(--orange-light); }
+  .report-finding.caution { background: var(--red-light); }
+  .finding-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .positive .finding-dot { background: var(--green); }
+  .neutral .finding-dot { background: var(--orange); }
+  .caution .finding-dot { background: var(--red); }
+  .finding-text { font-size: 0.84rem; color: var(--gray-800); line-height: 1.5; }
+  .finding-source { font-size: 0.72rem; color: var(--gray-400); margin-top: 2px; font-style: italic; }
+
+  /* ── TECH STACK ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .tech-category { }
+  .tech-cat-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: var(--border);
+  }
+  .tech-items { display: flex; flex-direction: column; gap: 8px; }
+  .tech-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: var(--border);
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--black);
+    background: var(--white);
+  }
+  .tech-item-icon { font-size: 1rem; }
+
+  /* ── DASHBOARD PREVIEW ── */
+  .dashboard-preview {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 32px;
+  }
+  .dash-header {
+    background: var(--gray-50);
+    border-bottom: var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dash-dot.red { background: #ff5f56; }
+  .dash-dot.yellow { background: #ffbd2e; }
+  .dash-dot.green { background: #27c93f; }
+  .dash-title { font-size: 0.8rem; color: var(--gray-600); margin-left: 8px; font-family: var(--font-mono); }
+  .dash-body {
+    padding: 24px;
+    background: var(--white);
+  }
+  .dash-company-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .dash-company-name { font-family: var(--font-serif); font-size: 1.6rem; color: var(--black); }
+  .dash-price { font-size: 1.2rem; font-weight: 700; color: var(--green); }
+  .dash-price-change { font-size: 0.8rem; color: var(--green); }
+  .dash-score-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .dash-score-card {
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+  .dsc-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
+  .dsc-val { font-size: 1.6rem; font-weight: 700; color: var(--black); }
+  .dsc-sub { font-size: 0.72rem; color: var(--gray-600); }
+  .dash-recommend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--green-light);
+    border-radius: var(--radius);
+    border: 1px solid #b0ddc0;
+  }
+  .dr-badge {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: 0.05em;
+  }
+  .dr-text { font-size: 0.85rem; color: var(--gray-700); line-height: 1.5; }
+
+  /* ── USE CASES ── */
+  .usecase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .usecase-card {
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .uc-icon { font-size: 2rem; margin-bottom: 12px; }
+  .uc-title { font-weight: 600; font-size: 0.95rem; color: var(--black); margin-bottom: 6px; }
+  .uc-desc { font-size: 0.82rem; color: var(--gray-600); line-height: 1.55; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: var(--border);
+    padding: 32px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-brand { font-family: var(--font-serif); font-size: 1.1rem; }
+  .footer-brand span { color: var(--gold); }
+  .footer-text { font-size: 0.78rem; color: var(--gray-400); }
+
+  /* Scroll animation */
+  .animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .animate-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    border-left: 3px solid var(--black);
+    padding: 16px 20px;
+    background: var(--gray-50);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.9rem;
+    color: var(--gray-800);
+    line-height: 1.65;
+    margin: 20px 0;
+  }
+  .highlight-box strong { font-weight: 700; color: var(--black); }
+
+  /* Table */
+  .info-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 0.84rem; }
+  .info-table th {
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 10px 14px;
+    border-bottom: var(--border);
+    background: var(--gray-50);
+  }
+  .info-table td {
+    padding: 12px 14px;
+    border-bottom: var(--border);
+    color: var(--gray-800);
+    vertical-align: top;
+  }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table tr:hover td { background: var(--gray-50); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .signal-engine { padding: 24px 20px; }
+    .signal-score-big { font-size: 2.8rem; }
+    .report-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .steps-timeline::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AL -<span> INVESTOR</span> </a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#signal">Signal Engine</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+  </ul>
+  <span class="nav-badge">Product Spec v1.0</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Financial Intelligence Platform</div>
+  <h1>Institutional-grade research,<br /><em>automated for everyone.</em></h1>
+  <p class="hero-sub">
+    AL Investor aggregates market data, SEC filings, earnings transcripts, and macroeconomic indicators — then deploys specialized AI agents to generate investment signals and analyst-grade research reports in minutes.
+  </p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-label">Time Saved</div>
+      <div class="hero-stat-value">8 hrs → 3 min</div>
+    </div>
+    <div>
+      <div class="hero-stat-label">Data Sources</div>
+      <div class="hero-stat-value">6+ APIs</div>
+    </div>
+    <div>
+      <div class="hero-stat-label">Specialized Agents</div>
+      <div class="hero-stat-value">5 Agents</div>
+    </div>
+    <div>
+      <div class="hero-stat-label">Signal Accuracy</div>
+      <div class="hero-stat-value">Weighted Score</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- PROBLEM -->
+<section class="section animate-in" id="problem">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Analyzing a company takes an analyst 4–8 hours. Today.</h2>
+  <p class="section-desc">
+    Before making an investment decision, a professional analyst must manually collect, read, and cross-reference data from dozens of sources. This is slow, expensive, and error-prone.
+  </p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-card-icon">📄</div>
+      <div class="problem-card-title">Annual Reports (10-K)</div>
+      <div class="problem-card-text">100+ pages of financial disclosures, risk factors, and business overview.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-icon">📊</div>
+      <div class="problem-card-title">Quarterly Filings (10-Q)</div>
+      <div class="problem-card-text">Quarterly updates on performance and material changes.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-icon">🎙️</div>
+      <div class="problem-card-title">Earnings Call Transcripts</div>
+      <div class="problem-card-text">CEO/CFO commentary on strategy, guidance, and market outlook.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-icon">📰</div>
+      <div class="problem-card-title">News & Press Releases</div>
+      <div class="problem-card-text">Continuous stream of market-moving news from hundreds of sources.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-icon">💹</div>
+      <div class="problem-card-title">Financial Statements</div>
+      <div class="problem-card-text">Income statements, balance sheets, cash flow from multiple databases.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-icon">🌐</div>
+      <div class="problem-card-title">Macroeconomic Data</div>
+      <div class="problem-card-text">Interest rates, inflation, GDP — all affecting company valuations.</div>
+    </div>
+  </div>
+
+  <div class="vs-block">
+    <div class="vs-card before">
+      <span class="vs-card-badge">Without AlphaLens</span>
+      <div class="vs-card-title">4–8 Hours</div>
+      <div class="vs-card-sub">per company analysis</div>
+      <ul>
+        <li>❌ Manual data collection</li>
+        <li>❌ Cross-referencing 6+ sources</li>
+        <li>❌ Subjective interpretation</li>
+        <li>❌ No structured output</li>
+        <li>❌ High cost per research report</li>
+      </ul>
+    </div>
+    <div class="vs-card after">
+      <span class="vs-card-badge">With AL Investor</span>
+      <div class="vs-card-title">2–3 Minutes</div>
+      <div class="vs-card-sub">full investment report, automatically</div>
+      <ul>
+        <li>✅ Parallel API data collection</li>
+        <li>✅ AI agents analyze each dimension</li>
+        <li>✅ Weighted signal score generated</li>
+        <li>✅ Structured PDF/DOCX report</li>
+        <li>✅ Source-cited, explainable output</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ARCHITECTURE FLOWCHART -->
+<section class="section animate-in" id="architecture">
+  <div class="section-label">System Architecture</div>
+  <h2 class="section-title">How AL Investor works, end-to-end</h2>
+  <p class="section-desc">From a single user query, the platform orchestrates multiple data collectors, normalizes everything into a unified knowledge base, and deploys specialized AI agents — all before generating a report.</p>
+
+  <div class="flowchart-wrap">
+    <div class="flowchart">
+      <svg class="flow-svg" viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+        <!-- Arrows defs -->
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#555" />
+          </marker>
+          <marker id="arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#c9a84c" />
+          </marker>
+        </defs>
+
+        <!-- USER QUERY -->
+        <rect x="300" y="10" width="200" height="44" rx="22" fill="#0a0a0a" />
+        <text x="400" y="37" fill="white" font-size="13" font-weight="600" text-anchor="middle">User Query</text>
+        <text x="400" y="52" fill="#888" font-size="10" text-anchor="middle">"Analyze NVIDIA"</text>
+
+        <!-- Arrow down -->
+        <line x1="400" y1="54" x2="400" y2="82" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <!-- API GATEWAY -->
+        <rect x="280" y="86" width="240" height="40" rx="8" fill="#1a1a2e" />
+        <text x="400" y="111" fill="white" font-size="12" font-weight="600" text-anchor="middle">API Gateway (Fastify)</text>
+
+        <!-- Arrow -->
+        <line x1="400" y1="126" x2="400" y2="154" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <!-- LITELLLM ROUTER -->
+        <rect x="280" y="158" width="240" height="40" rx="8" fill="#16213e" />
+        <text x="400" y="183" fill="white" font-size="12" font-weight="600" text-anchor="middle">LiteLLM Router + Orchestrator</text>
+
+        <!-- Fan out lines -->
+        <line x1="400" y1="198" x2="400" y2="218" stroke="#555" stroke-width="1.5" />
+        <line x1="400" y1="218" x2="80" y2="218" stroke="#555" stroke-width="1.5" />
+        <line x1="400" y1="218" x2="720" y2="218" stroke="#555" stroke-width="1.5" />
+
+        <!-- 5 API Boxes -->
+        <!-- Finnhub -->
+        <line x1="80" y1="218" x2="80" y2="242" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <rect x="20" y="246" width="120" height="52" rx="6" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+        <text x="80" y="266" fill="#333" font-size="10" font-weight="700" text-anchor="middle">Market API</text>
+        <text x="80" y="280" fill="#777" font-size="9" text-anchor="middle">Finnhub</text>
+        <text x="80" y="292" fill="#aaa" font-size="8" text-anchor="middle">Price · Volume · EPS</text>
+
+        <!-- NewsAPI -->
+        <line x1="210" y1="218" x2="210" y2="242" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <rect x="148" y="246" width="124" height="52" rx="6" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+        <text x="210" y="266" fill="#333" font-size="10" font-weight="700" text-anchor="middle">News API</text>
+        <text x="210" y="280" fill="#777" font-size="9" text-anchor="middle">NewsAPI · GDELT</text>
+        <text x="210" y="292" fill="#aaa" font-size="8" text-anchor="middle">Articles · Press Releases</text>
+
+        <!-- SEC -->
+        <line x1="400" y1="218" x2="400" y2="242" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <rect x="332" y="246" width="136" height="52" rx="6" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+        <text x="400" y="266" fill="#333" font-size="10" font-weight="700" text-anchor="middle">SEC Filings</text>
+        <text x="400" y="280" fill="#777" font-size="9" text-anchor="middle">SEC EDGAR</text>
+        <text x="400" y="292" fill="#aaa" font-size="8" text-anchor="middle">10-K · 10-Q · 8-K</text>
+
+        <!-- Earnings -->
+        <line x1="578" y1="218" x2="578" y2="242" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <rect x="502" y="246" width="152" height="52" rx="6" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+        <text x="578" y="266" fill="#333" font-size="10" font-weight="700" text-anchor="middle">Earnings API</text>
+        <text x="578" y="280" fill="#777" font-size="9" text-anchor="middle">FinancialModelingPrep</text>
+        <text x="578" y="292" fill="#aaa" font-size="8" text-anchor="middle">Income · Balance · CF</text>
+
+        <!-- FRED -->
+        <line x1="720" y1="218" x2="720" y2="242" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <rect x="660" y="246" width="120" height="52" rx="6" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+        <text x="720" y="266" fill="#333" font-size="10" font-weight="700" text-anchor="middle">Macro API</text>
+        <text x="720" y="280" fill="#777" font-size="9" text-anchor="middle">FRED</text>
+        <text x="720" y="292" fill="#aaa" font-size="8" text-anchor="middle">Rates · Inflation · GDP</text>
+
+        <!-- Converge to Data Fusion -->
+        <line x1="80" y1="298" x2="80" y2="332" stroke="#555" stroke-width="1.2" />
+        <line x1="210" y1="298" x2="210" y2="332" stroke="#555" stroke-width="1.2" />
+        <line x1="400" y1="298" x2="400" y2="332" stroke="#555" stroke-width="1.2" />
+        <line x1="578" y1="298" x2="578" y2="332" stroke="#555" stroke-width="1.2" />
+        <line x1="720" y1="298" x2="720" y2="332" stroke="#555" stroke-width="1.2" />
+        <line x1="80" y1="332" x2="720" y2="332" stroke="#555" stroke-width="1.2" />
+        <line x1="400" y1="332" x2="400" y2="352" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <!-- DATA FUSION -->
+        <rect x="180" y="356" width="440" height="40" rx="8" fill="#2a5298" />
+        <text x="400" y="381" fill="white" font-size="12" font-weight="700" text-anchor="middle">Data Fusion Layer — Unified Knowledge Base</text>
+
+        <!-- Arrow -->
+        <line x1="400" y1="396" x2="400" y2="424" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <!-- MULTI-AGENT -->
+        <rect x="270" y="428" width="260" height="40" rx="8" fill="#0a0a0a" />
+        <text x="400" y="453" fill="white" font-size="12" font-weight="600" text-anchor="middle">Multi-Agent Analysis System</text>
+
+        <!-- Fan to agents -->
+        <line x1="400" y1="468" x2="400" y2="488" stroke="#555" stroke-width="1.5" />
+        <line x1="400" y1="488" x2="100" y2="488" stroke="#555" stroke-width="1.5" />
+        <line x1="400" y1="488" x2="700" y2="488" stroke="#555" stroke-width="1.5" />
+        <line x1="100" y1="488" x2="100" y2="504" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="250" y1="488" x2="250" y2="504" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="400" y1="488" x2="400" y2="504" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="550" y1="488" x2="550" y2="504" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+        <line x1="700" y1="488" x2="700" y2="504" stroke="#555" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <!-- Agent boxes -->
+        <rect x="44" y="508" width="112" height="36" rx="6" fill="#e8eef8" stroke="#1a3a6e" stroke-width="1"/>
+        <text x="100" y="530" fill="#1a3a6e" font-size="9.5" font-weight="700" text-anchor="middle">Financial Agent</text>
+
+        <rect x="190" y="508" width="120" height="36" rx="6" fill="#e8f5ee" stroke="#1a7a4a" stroke-width="1"/>
+        <text x="250" y="530" fill="#1a7a4a" font-size="9.5" font-weight="700" text-anchor="middle">Sentiment Agent</text>
+
+        <rect x="340" y="508" width="120" height="36" rx="6" fill="#fef0f0" stroke="#c0392b" stroke-width="1"/>
+        <text x="400" y="530" fill="#c0392b" font-size="9.5" font-weight="700" text-anchor="middle">Risk Agent</text>
+
+        <rect x="490" y="508" width="120" height="36" rx="6" fill="#fef3e0" stroke="#c07820" stroke-width="1"/>
+        <text x="550" y="530" fill="#c07820" font-size="9.5" font-weight="700" text-anchor="middle">Growth Agent</text>
+
+        <rect x="644" y="508" width="112" height="36" rx="6" fill="#f3eeff" stroke="#6a3fa0" stroke-width="1"/>
+        <text x="700" y="530" fill="#6a3fa0" font-size="9.5" font-weight="700" text-anchor="middle">Valuation Agent</text>
+
+        <!-- Converge to Investment Signal -->
+        <line x1="100" y1="544" x2="100" y2="565" stroke="#555" stroke-width="1.2" />
+        <line x1="250" y1="544" x2="250" y2="565" stroke="#555" stroke-width="1.2" />
+        <line x1="400" y1="544" x2="400" y2="565" stroke="#555" stroke-width="1.2" />
+        <line x1="550" y1="544" x2="550" y2="565" stroke="#555" stroke-width="1.2" />
+        <line x1="700" y1="544" x2="700" y2="565" stroke="#555" stroke-width="1.2" />
+        <line x1="100" y1="565" x2="700" y2="565" stroke="#c9a84c" stroke-width="1.8" />
+        <line x1="400" y1="565" x2="400" y2="580" stroke="#c9a84c" stroke-width="2" marker-end="url(#arr-gold)" />
+
+        <!-- Report Generation -->
+        <rect x="256" y="584" width="288" height="32" rx="8" fill="#c9a84c" />
+        <text x="400" y="605" fill="#0a0a0a" font-size="12" font-weight="700" text-anchor="middle">Signal Engine → Report Generation</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- PIPELINE STEPS -->
+<section class="section animate-in">
+  <div class="section-label">Step-by-Step Workflow</div>
+  <h2 class="section-title">Six stages, from query to report</h2>
+  <p class="section-desc">Each stage has a clear input, process, and output. No black boxes.</p>
+
+  <div class="steps-timeline">
+
+    <!-- STEP 1 -->
+    <div class="step-item">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <div class="step-label">Stage One</div>
+        <div class="step-title">Parallel Data Collection</div>
+        <div class="step-desc">The moment a user submits a query, the Orchestrator launches simultaneous API calls across 6 financial data sources. No waiting for one to finish before the next starts — everything runs in parallel, like a research team all working at once.</div>
+        <div class="api-grid">
+          <div class="api-card">
+            <div class="api-card-name">📈 Finnhub</div>
+            <ul class="api-card-items">
+              <li>Real-time stock price</li>
+              <li>Volume & momentum</li>
+              <li>EPS estimates</li>
+            </ul>
+          </div>
+          <div class="api-card">
+            <div class="api-card-name">💰 FinancialModelingPrep</div>
+            <ul class="api-card-items">
+              <li>Income statement</li>
+              <li>Balance sheet</li>
+              <li>Cash flow statement</li>
+            </ul>
+          </div>
+          <div class="api-card">
+            <div class="api-card-name">📰 NewsAPI</div>
+            <ul class="api-card-items">
+              <li>Latest news articles</li>
+              <li>Press releases</li>
+              <li>Sentiment signals</li>
+            </ul>
+          </div>
+          <div class="api-card">
+            <div class="api-card-name">🏛️ SEC EDGAR</div>
+            <ul class="api-card-items">
+              <li>Annual report (10-K)</li>
+              <li>Quarterly report (10-Q)</li>
+              <li>Material events (8-K)</li>
+            </ul>
+          </div>
+          <div class="api-card">
+            <div class="api-card-name">🎙️ Earnings Transcripts</div>
+            <ul class="api-card-items">
+              <li>CEO commentary</li>
+              <li>CFO guidance</li>
+              <li>Q&A session insights</li>
+            </ul>
+          </div>
+          <div class="api-card">
+            <div class="api-card-name">🌐 FRED (Macro)</div>
+            <ul class="api-card-items">
+              <li>Interest rates</li>
+              <li>Inflation (CPI)</li>
+              <li>GDP growth</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:20px">
+          <strong>Important:</strong> At this stage, no AI is used. We are purely collecting raw financial data from authoritative sources and building a factual knowledge base. AI enters in Stage 3.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-item">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <div class="step-label">Stage Two</div>
+        <div class="step-title">Data Normalization — The Unified Knowledge Layer</div>
+        <div class="step-desc">Each API returns data in a different format. Finnhub gives JSON with stock data. SEC EDGAR returns XML. Earnings transcripts are raw text. The Data Fusion Layer converts all of this into one standardized structure that every AI agent can understand and consume.</div>
+        <div class="step-code">
+<span class="key">{</span><br />
+&nbsp;&nbsp;<span class="key">"company"</span>: <span class="str">"NVIDIA"</span>,<br />
+&nbsp;&nbsp;<span class="key">"ticker"</span>: <span class="str">"NVDA"</span>,<br />
+&nbsp;&nbsp;<span class="key">"financials"</span>: <span class="key">{</span><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"revenue_growth_yoy"</span>: <span class="num">68</span>,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"net_margin"</span>: <span class="num">52</span>,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"gross_margin"</span>: <span class="num">74</span>,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"debt_to_equity"</span>: <span class="num">0.41</span><br />
+&nbsp;&nbsp;<span class="key">}</span>,<br />
+&nbsp;&nbsp;<span class="key">"latest_news"</span>: <span class="key">[...]</span>,<br />
+&nbsp;&nbsp;<span class="key">"earnings_transcript"</span>: <span class="str">"We expect strong AI infrastructure demand..."</span>,<br />
+&nbsp;&nbsp;<span class="key">"sec_filings"</span>: <span class="key">[{ "type"</span>: <span class="str">"10-K"</span>, <span class="key">"risks"</span>: <span class="key">[...]</span> <span class="key">}]</span>,<br />
+&nbsp;&nbsp;<span class="key">"macro"</span>: <span class="key">{</span> <span class="key">"fed_rate"</span>: <span class="num">5.25</span>, <span class="key">"inflation"</span>: <span class="num">3.2</span> <span class="key">}</span><br />
+<span class="key">}</span>
+        </div>
+        <p style="font-size:0.82rem; color: var(--gray-600); margin-top: 12px;">Think of this as the company's "digital brain" — a single document containing everything knowable about a company at this moment in time.</p>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-item">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <div class="step-label">Stage Three</div>
+        <div class="step-title">Multi-Agent Analysis — AI Enters</div>
+        <div class="step-desc">Now the unified knowledge base is passed to five specialized AI agents. Each agent has a specific job, a specific set of questions, and produces a specific numeric score. They work in parallel, each an expert in its domain.</div>
+        <div class="step-tags">
+          <span class="tag">Financial Agent</span>
+          <span class="tag">Sentiment Agent</span>
+          <span class="tag">Risk Agent</span>
+          <span class="tag">Growth Agent</span>
+          <span class="tag">Valuation Agent</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-item">
+      <div class="step-number">04</div>
+      <div class="step-content">
+        <div class="step-label">Stage Four</div>
+        <div class="step-title">Investment Signal Engine</div>
+        <div class="step-desc">All five agent scores are fed into a Signal Engine. A master orchestrator agent weighs the scores based on predefined financial logic (e.g., risk score is inverted — lower risk = better signal) and produces a final Investment Score from 0–100 along with a BUY / HOLD / SELL recommendation.</div>
+        <div class="step-code">
+<span class="key">Investment Score</span> = (<br />
+&nbsp;&nbsp;<span class="val">FinancialScore</span> × <span class="num">0.30</span> +<br />
+&nbsp;&nbsp;<span class="val">GrowthScore</span> × <span class="num">0.25</span> +<br />
+&nbsp;&nbsp;<span class="val">SentimentScore</span> × <span class="num">0.20</span> +<br />
+&nbsp;&nbsp;<span class="val">ValuationScore</span> × <span class="num">0.15</span> +<br />
+&nbsp;&nbsp;(<span class="num">100</span> - <span class="val">RiskScore</span>) × <span class="num">0.10</span><br />
+) → <span class="str">89 / 100 → BUY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-item">
+      <div class="step-number">05</div>
+      <div class="step-content">
+        <div class="step-label">Stage Five</div>
+        <div class="step-title">Explainable AI Layer</div>
+        <div class="step-desc">Every recommendation is backed by source citations. The platform doesn't just say "BUY" — it explains why, tracing each insight back to a specific filing page, earnings call timestamp, or news article. This is what makes it enterprise-grade.</div>
+        <div class="highlight-box">
+          <strong>Example:</strong> "Revenue growth is strong (68% YoY)" → <em>Source: FinancialModelingPrep Q4 Report</em><br /><br />
+          <strong>Example:</strong> "Management expects AI demand to sustain" → <em>Source: Q1 2025 Earnings Call, CEO Statement, 00:14:32</em><br /><br />
+          <strong>Example:</strong> "Supply chain dependency on TSMC is a risk" → <em>Source: 10-K Filing, Risk Factors, Page 41</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step-item">
+      <div class="step-number">06</div>
+      <div class="step-content">
+        <div class="step-label">Stage Six</div>
+        <div class="step-title">Report Generation & Dashboard</div>
+        <div class="step-desc">A dedicated Report Agent assembles the final output — a structured, professional investment research report with visual dashboards. Users can download in PDF or DOCX format, or view it directly in the platform.</div>
+        <div class="step-tags">
+          <span class="tag">Executive Summary</span>
+          <span class="tag">Financial Analysis</span>
+          <span class="tag">Risk Assessment</span>
+          <span class="tag">Growth Opportunities</span>
+          <span class="tag">Competitive Landscape</span>
+          <span class="tag">Investment Recommendation</span>
+          <span class="tag">PDF Export</span>
+          <span class="tag">DOCX Export</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- AGENTS -->
+<section class="section animate-in" id="agents">
+  <div class="section-label">AI Agent System</div>
+  <h2 class="section-title">Five specialized agents. One coordinated decision.</h2>
+  <p class="section-desc">Each agent is an LLM instance with a specific system prompt, tools, and scoring rubric. They don't generalize — they specialize.</p>
+
+  <div class="agents-grid">
+
+    <div class="agent-card financial">
+      <div class="agent-icon">📊</div>
+      <div class="agent-name">Agent 01</div>
+      <div class="agent-title">Financial Health Agent</div>
+      <div class="agent-desc">Reads income statements, balance sheets, and cash flow data. Checks for revenue growth, profitability, debt management, and cash position trends.</div>
+      <ul class="agent-checks">
+        <li>Revenue growth (YoY & QoQ)</li>
+        <li>Net margin & gross margin</li>
+        <li>Free cash flow generation</li>
+        <li>Debt-to-equity ratio</li>
+        <li>Return on equity (ROE)</li>
+      </ul>
+      <div class="score-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 56 56">
+          <circle class="ring-track" cx="28" cy="28" r="23" />
+          <circle class="ring-fill" cx="28" cy="28" r="23" stroke="#1a3a6e"
+            stroke-dasharray="144.5" stroke-dashoffset="13" />
+          <text class="ring-label" x="28" y="28" fill="#0a0a0a" font-size="10" font-weight="700">91</text>
+        </svg>
+        <div class="score-ring-text">
+          <div class="val">91 / 100</div>
+          <div class="desc">Financial Score — Strong fundamentals</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card sentiment">
+      <div class="agent-icon">🗞️</div>
+      <div class="agent-name">Agent 02</div>
+      <div class="agent-title">Sentiment Agent</div>
+      <div class="agent-desc">Analyzes news articles, press releases, and earnings call transcripts using NLP to determine market sentiment around the company.</div>
+      <ul class="agent-checks">
+        <li>News sentiment (positive/negative)</li>
+        <li>Earnings call tone analysis</li>
+        <li>Management confidence signals</li>
+        <li>Media coverage volume</li>
+        <li>Analyst opinion tracking</li>
+      </ul>
+      <div class="score-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 56 56">
+          <circle class="ring-track" cx="28" cy="28" r="23" />
+          <circle class="ring-fill" cx="28" cy="28" r="23" stroke="#1a7a4a"
+            stroke-dasharray="144.5" stroke-dashoffset="19" />
+          <text class="ring-label" x="28" y="28" fill="#0a0a0a" font-size="10" font-weight="700">87</text>
+        </svg>
+        <div class="score-ring-text">
+          <div class="val">Positive — 87%</div>
+          <div class="desc">Confidence in bullish sentiment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card risk">
+      <div class="agent-icon">⚠️</div>
+      <div class="agent-name">Agent 03</div>
+      <div class="agent-title">Risk Agent</div>
+      <div class="agent-desc">Reads SEC filings and news to identify company-specific risks: supply chain vulnerabilities, competitive threats, regulatory risks, and market exposure.</div>
+      <ul class="agent-checks">
+        <li>Supply chain dependencies</li>
+        <li>Regulatory & legal risks</li>
+        <li>Competitor threats</li>
+        <li>Insider trading signals</li>
+        <li>Concentration risks</li>
+      </ul>
+      <div class="score-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 56 56">
+          <circle class="ring-track" cx="28" cy="28" r="23" />
+          <circle class="ring-fill" cx="28" cy="28" r="23" stroke="#c0392b"
+            stroke-dasharray="144.5" stroke-dashoffset="94" />
+          <text class="ring-label" x="28" y="28" fill="#0a0a0a" font-size="10" font-weight="700">35</text>
+        </svg>
+        <div class="score-ring-text">
+          <div class="val">Risk: Medium</div>
+          <div class="desc">Score 35/100 — lower is safer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card growth">
+      <div class="agent-icon">🚀</div>
+      <div class="agent-name">Agent 04</div>
+      <div class="agent-title">Opportunity Agent</div>
+      <div class="agent-desc">Identifies growth vectors from earnings transcripts, news, and industry reports — new markets, product expansions, AI adoption trends, and upcoming catalysts.</div>
+      <ul class="agent-checks">
+        <li>AI & technology demand signals</li>
+        <li>New market entry indicators</li>
+        <li>Product pipeline mentions</li>
+        <li>Partnership & deal flow</li>
+        <li>Management guidance upside</li>
+      </ul>
+      <div class="score-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 56 56">
+          <circle class="ring-track" cx="28" cy="28" r="23" />
+          <circle class="ring-fill" cx="28" cy="28" r="23" stroke="#c07820"
+            stroke-dasharray="144.5" stroke-dashoffset="8" />
+          <text class="ring-label" x="28" y="28" fill="#0a0a0a" font-size="10" font-weight="700">94</text>
+        </svg>
+        <div class="score-ring-text">
+          <div class="val">Growth: High</div>
+          <div class="desc">Score 94/100 — strong upside</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card valuation">
+      <div class="agent-icon">⚖️</div>
+      <div class="agent-name">Agent 05</div>
+      <div class="agent-title">Valuation Agent</div>
+      <div class="agent-desc">Compares valuation multiples against industry peers to determine if the stock is overvalued, fairly valued, or undervalued relative to its growth prospects.</div>
+      <ul class="agent-checks">
+        <li>P/E ratio vs sector average</li>
+        <li>Price-to-Sales (P/S) ratio</li>
+        <li>EV/EBITDA comparison</li>
+        <li>PEG ratio (growth-adjusted)</li>
+        <li>Peer comparison (AMD, Intel)</li>
+      </ul>
+      <div class="score-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 56 56">
+          <circle class="ring-track" cx="28" cy="28" r="23" />
+          <circle class="ring-fill" cx="28" cy="28" r="23" stroke="#6a3fa0"
+            stroke-dasharray="144.5" stroke-dashoffset="58" />
+          <text class="ring-label" x="28" y="28" fill="#0a0a0a" font-size="10" font-weight="700">60</text>
+        </svg>
+        <div class="score-ring-text">
+          <div class="val">Fairly Valued</div>
+          <div class="desc">Rich but justified by growth</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- SIGNAL ENGINE -->
+<section class="section animate-in" id="signal">
+  <div class="section-label">Investment Signal Engine</div>
+  <h2 class="section-title">Five scores. One weighted decision.</h2>
+  <p class="section-desc">The Signal Engine is the most sophisticated component — it combines all agent outputs into a single investment score using financial logic, not guesswork.</p>
+
+  <div class="signal-engine" id="signalEngine">
+    <h3>Signal Computation — NVIDIA (NVDA)</h3>
+    <p>Weighted combination of all five specialized agent scores</p>
+
+    <div class="signal-bars">
+      <div class="signal-bar-item">
+        <span class="signal-bar-label">📊 Financial Health</span>
+        <div class="signal-bar-track">
+          <div class="signal-bar-fill" data-width="91" style="background: #4a8ad4;"></div>
+        </div>
+        <span class="signal-bar-score">91</span>
+      </div>
+      <div class="signal-bar-item">
+        <span class="signal-bar-label">🚀 Growth Opportunity</span>
+        <div class="signal-bar-track">
+          <div class="signal-bar-fill" data-width="94" style="background: #c07820;"></div>
+        </div>
+        <span class="signal-bar-score">94</span>
+      </div>
+      <div class="signal-bar-item">
+        <span class="signal-bar-label">🗞️ Market Sentiment</span>
+        <div class="signal-bar-track">
+          <div class="signal-bar-fill" data-width="87" style="background: #1a7a4a;"></div>
+        </div>
+        <span class="signal-bar-score">87</span>
+      </div>
+      <div class="signal-bar-item">
+        <span class="signal-bar-label">⚖️ Valuation</span>
+        <div class="signal-bar-track">
+          <div class="signal-bar-fill" data-width="60" style="background: #6a3fa0;"></div>
+        </div>
+        <span class="signal-bar-score">60</span>
+      </div>
+      <div class="signal-bar-item">
+        <span class="signal-bar-label">⚠️ Risk (inverted)</span>
+        <div class="signal-bar-track">
+          <div class="signal-bar-fill" data-width="65" style="background: #c0392b;"></div>
+        </div>
+        <span class="signal-bar-score">65</span>
+      </div>
+    </div>
+
+    <div class="signal-result">
+      <div>
+        <div class="signal-score-big">89</div>
+        <div class="signal-score-sub">Overall Investment Score / 100</div>
+      </div>
+      <div>
+        <div class="signal-badge">✦ BUY</div>
+        <div style="font-size:0.75rem; color:#888; margin-top:8px;">Confidence: High · Generated in 2m 41s</div>
+      </div>
+      <div style="flex:1; min-width: 200px;">
+        <div style="font-size:0.78rem; color:#aaa; line-height:1.6;">
+          Strong financial fundamentals and AI-driven growth momentum outweigh moderate valuation premium. Risk profile is manageable for a company with this earnings visibility.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- REPORT PREVIEW -->
+<section class="section animate-in">
+  <div class="section-label">Report Generation</div>
+  <h2 class="section-title">Analyst-grade research reports, automatically.</h2>
+  <p class="section-desc">The final output is a structured research document that reads like it was produced by a senior equity analyst — because the system is trained to follow institutional research standards.</p>
+
+  <div class="report-preview">
+    <div class="report-header">
+      <div class="report-title-wrap">
+        <div class="report-title">NVIDIA Corporation (NVDA) — Investment Research Report</div>
+        <div class="report-sub">Generated by AL Investor · June 2025 · Powered by 6 data sources + 5 AI agents</div>
+      </div>
+      <div class="report-actions">
+        <button class="report-btn outline">PDF</button>
+        <button class="report-btn outline">DOCX</button>
+        <button class="report-btn primary">View Full</button>
+      </div>
+    </div>
+    <div class="report-toc">
+      <div class="report-tab active">Executive Summary</div>
+      <div class="report-tab">Financial Analysis</div>
+      <div class="report-tab">Risk Assessment</div>
+      <div class="report-tab">Growth Outlook</div>
+      <div class="report-tab">Recommendation</div>
+    </div>
+    <div class="report-body">
+      <div class="report-section-title">Executive Summary — Key Findings</div>
+
+      <div class="report-finding positive">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Revenue grew 68% year-over-year, driven by exceptional demand in the data center segment, which now accounts for over 80% of total revenue.</div>
+          <div class="finding-source">Source: FinancialModelingPrep · Q4 FY2025 Income Statement</div>
+        </div>
+      </div>
+      <div class="report-finding positive">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Net margin of 52% is among the highest in the semiconductor industry, indicating strong pricing power and operational leverage.</div>
+          <div class="finding-source">Source: SEC 10-K Filing · Financial Highlights Section</div>
+        </div>
+      </div>
+      <div class="report-finding positive">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Management guidance for the next quarter remains robust, with CEO Jensen Huang citing "insatiable demand" for AI infrastructure as the primary growth driver.</div>
+          <div class="finding-source">Source: Q1 FY2026 Earnings Call Transcript · 00:14:32</div>
+        </div>
+      </div>
+      <div class="report-finding neutral">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Valuation remains elevated at 35x forward earnings, above the sector median of 22x, though this premium is partially justified by above-average growth expectations.</div>
+          <div class="finding-source">Source: Finnhub Market Data · Peer Comparison Model</div>
+        </div>
+      </div>
+      <div class="report-finding caution">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Significant manufacturing dependency on TSMC represents a concentration risk. Any supply disruption could materially impact product availability.</div>
+          <div class="finding-source">Source: 10-K Annual Report · Risk Factors · Page 41</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- DASHBOARD PREVIEW -->
+<section class="section animate-in" id="dashboard">
+  <div class="section-label">User Dashboard</div>
+  <h2 class="section-title">What the end user sees</h2>
+  <p class="section-desc">A clean, professional interface that makes complex financial analysis accessible to everyone — from institutional investors to retail traders.</p>
+
+  <div class="dashboard-preview">
+    <div class="dash-header">
+      <div class="dash-dot red"></div>
+      <div class="dash-dot yellow"></div>
+      <div class="dash-dot green"></div>
+      <div class="dash-title">AL Investor · alphalens.ai/analyze/NVDA</div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-company-bar">
+        <div>
+          <div class="dash-company-name">NVIDIA Corp. (NVDA)</div>
+          <div style="font-size:0.8rem; color: var(--gray-600);">NASDAQ · Semiconductors · Last updated 2 min ago</div>
+        </div>
+        <div style="text-align:right">
+          <div class="dash-price">$875.40</div>
+          <div class="dash-price-change">▲ +3.2% today</div>
+        </div>
+      </div>
+
+      <div class="dash-score-cards">
+        <div class="dash-score-card">
+          <div class="dsc-label">Financial Health</div>
+          <div class="dsc-val">91</div>
+          <div class="dsc-sub" style="color:var(--green)">● Strong</div>
+        </div>
+        <div class="dash-score-card">
+          <div class="dsc-label">Sentiment</div>
+          <div class="dsc-val">87%</div>
+          <div class="dsc-sub" style="color:var(--green)">● Positive</div>
+        </div>
+        <div class="dash-score-card">
+          <div class="dsc-label">Risk Level</div>
+          <div class="dsc-val">35</div>
+          <div class="dsc-sub" style="color:var(--orange)">● Medium</div>
+        </div>
+        <div class="dash-score-card">
+          <div class="dsc-label">Growth Score</div>
+          <div class="dsc-val">94</div>
+          <div class="dsc-sub" style="color:var(--green)">● Very High</div>
+        </div>
+        <div class="dash-score-card">
+          <div class="dsc-label">Valuation</div>
+          <div class="dsc-val">60</div>
+          <div class="dsc-sub" style="color:var(--orange)">● Fairly Valued</div>
+        </div>
+        <div class="dash-score-card" style="border-color: #c9a84c; background: #fffbf0;">
+          <div class="dsc-label">Overall Score</div>
+          <div class="dsc-val" style="color: var(--black);">89</div>
+          <div class="dsc-sub" style="color:var(--gold)">★ Top Tier</div>
+        </div>
+      </div>
+
+      <div class="dash-recommend">
+        <div class="dr-badge">BUY</div>
+        <div class="dr-text">
+          AlphaLens recommends a <strong>BUY</strong> position on NVIDIA. Strong revenue momentum, exceptional margins, and AI-driven demand growth outweigh premium valuation and moderate supply chain risk. 5 agents concur.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- USE CASES -->
+<section class="section animate-in">
+  <div class="section-label">Who Uses AL Investor</div>
+  <h2 class="section-title">Built for everyone who makes capital decisions</h2>
+  <p class="section-desc">From individual investors to institutional research desks, AlphaLens reduces the cost and time of fundamental analysis.</p>
+
+  <div class="usecase-grid">
+    <div class="usecase-card">
+      <div class="uc-icon">🏦</div>
+      <div class="uc-title">Hedge Funds & PE Firms</div>
+      <div class="uc-desc">Automate pre-investment due diligence. Get a structured research report on any company in minutes before analyst review.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">📈</div>
+      <div class="uc-title">Retail Investors</div>
+      <div class="uc-desc">Access institutional-quality research without paying for Bloomberg terminals or analyst subscriptions.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🧑‍💼</div>
+      <div class="uc-title">Financial Advisors</div>
+      <div class="uc-desc">Generate client-ready research reports faster, with source citations that meet compliance requirements.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🏢</div>
+      <div class="uc-title">Corporate Strategy Teams</div>
+      <div class="uc-desc">Monitor competitor companies continuously. Get alerts when significant financial or strategic changes are detected.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🎓</div>
+      <div class="uc-title">Finance Students & Researchers</div>
+      <div class="uc-desc">Use as a learning tool to understand how professional equity research is structured and what data drives decisions.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">📰</div>
+      <div class="uc-title">Financial Journalists</div>
+      <div class="uc-desc">Rapidly fact-check company claims, access filing data, and identify inconsistencies before publishing.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- TECH STACK -->
+<section class="section animate-in" id="stack">
+  <div class="section-label">Technical Architecture</div>
+  <h2 class="section-title">The technology stack behind AL Investor</h2>
+  <p class="section-desc">Built with modern, production-grade tools used by leading fintech and AI companies. Designed for scale, reliability, and observability.</p>
+
+  <div class="tech-grid">
+    <div class="tech-category">
+      <div class="tech-cat-label">Frontend</div>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-item-icon">⚛️</span> Next.js (TypeScript)</div>
+        <div class="tech-item"><span class="tech-item-icon">🎨</span> Tailwind CSS</div>
+        <div class="tech-item"><span class="tech-item-icon">🧩</span> Shadcn/UI</div>
+      </div>
+    </div>
+    <div class="tech-category">
+      <div class="tech-cat-label">Backend API</div>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-item-icon">⚡</span> Fastify (TypeScript)</div>
+        <div class="tech-item"><span class="tech-item-icon">🔄</span> Inngest (Workflow)</div>
+        <div class="tech-item"><span class="tech-item-icon">🔴</span> Redis (Caching)</div>
+      </div>
+    </div>
+    <div class="tech-category">
+      <div class="tech-cat-label">AI Layer</div>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-item-icon">🤖</span> LiteLLM Router</div>
+        <div class="tech-item"><span class="tech-item-icon">💎</span> Gemini 2.5 Flash</div>
+        <div class="tech-item"><span class="tech-item-icon">🧠</span> DeepSeek / Qwen</div>
+      </div>
+    </div>
+    <div class="tech-category">
+      <div class="tech-cat-label">Database</div>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-item-icon">🐘</span> PostgreSQL</div>
+        <div class="tech-item"><span class="tech-item-icon">🔍</span> pgvector (Embeddings)</div>
+        <div class="tech-item"><span class="tech-item-icon">📊</span> Langfuse (Observability)</div>
+      </div>
+    </div>
+    <div class="tech-category">
+      <div class="tech-cat-label">Financial APIs</div>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-item-icon">📈</span> Finnhub</div>
+        <div class="tech-item"><span class="tech-item-icon">💰</span> FinancialModelingPrep</div>
+        <div class="tech-item"><span class="tech-item-icon">🏛️</span> SEC EDGAR</div>
+        <div class="tech-item"><span class="tech-item-icon">📰</span> NewsAPI</div>
+        <div class="tech-item"><span class="tech-item-icon">🌐</span> FRED (Macro)</div>
+      </div>
+    </div>
+    <div class="tech-category">
+      <div class="tech-cat-label">Key Design Patterns</div>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-item-icon">🔀</span> Parallel API collection</div>
+        <div class="tech-item"><span class="tech-item-icon">🤝</span> Multi-agent orchestration</div>
+        <div class="tech-item"><span class="tech-item-icon">📋</span> Explainable AI (XAI)</div>
+        <div class="tech-item"><span class="tech-item-icon">📦</span> Unified knowledge layer</div>
+      </div>
+    </div>
+  </div>
+
+  <table class="info-table" style="margin-top: 40px;">
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Technology</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>API Gateway</td>
+        <td><code>Fastify + TypeScript</code></td>
+        <td>Receives user queries, authenticates requests, routes to workflow engine</td>
+      </tr>
+      <tr>
+        <td>Workflow Engine</td>
+        <td><code>Inngest</code></td>
+        <td>Orchestrates the entire pipeline — parallel data collection, agent dispatch, report generation</td>
+      </tr>
+      <tr>
+        <td>LLM Router</td>
+        <td><code>LiteLLM</code></td>
+        <td>Abstracts LLM providers, enables fallback, cost optimization, and load balancing</td>
+      </tr>
+      <tr>
+        <td>Vector Store</td>
+        <td><code>pgvector</code></td>
+        <td>Stores embeddings of SEC filings and transcripts for semantic search by agents</td>
+      </tr>
+      <tr>
+        <td>Caching Layer</td>
+        <td><code>Redis</code></td>
+        <td>Caches API responses to reduce latency and cost on repeated queries</td>
+      </tr>
+      <tr>
+        <td>Observability</td>
+        <td><code>Langfuse</code></td>
+        <td>Tracks LLM calls, agent performance, latency, and cost per analysis</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="section-divider" />
+
+<!-- PORTFOLIO SUMMARY -->
+<section class="section animate-in">
+  <div class="section-label">Project Summary</div>
+  <h2 class="section-title">AL Investor in one paragraph</h2>
+  <div class="highlight-box" style="border-left-color: var(--gold); font-size: 1rem; line-height: 1.8; padding: 24px 28px;">
+    <strong>AL Investor</strong> is a multi-agent financial intelligence platform that aggregates market data, earnings transcripts, SEC filings, news, and macroeconomic indicators from multiple financial APIs, then uses five specialized AI agents — Financial, Sentiment, Risk, Growth, and Valuation — to generate weighted investment signals, risk assessments, valuation insights, and analyst-grade research reports with full source citations.
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Alpha<span>Lens</span> AI</div>
+  <div class="footer-text">Financial Intelligence & Investment Signal Platform · Product Specification v1.0</div>
+  <div class="footer-text">Built by Moksh Bhardwaj</div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+  // Animate signal bars on scroll
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.signal-bar-fill').forEach(bar => {
+          const w = bar.getAttribute('data-width');
+          bar.style.width = w + '%';
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const engine = document.getElementById('signalEngine');
+  if (engine) barObserver.observe(engine);
+</script>
+</body>
+</html>
